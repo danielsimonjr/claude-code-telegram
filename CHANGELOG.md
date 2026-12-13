@@ -62,6 +62,7 @@ All notable changes to this project are documented in this file.
 
 ### Added
 
+- **`renovate.json`: self-hosted Renovate config.** Renovate opens dependency-update pull requests for the bun-managed root, which Dependabot cannot update. The config sets no day or hour limit: the start time of the Renovate run is the only schedule. At most one pull request is open, and at most one new pull request opens per hour. Non-major `devDependencies` updates form one group. Lock file maintenance is on, with no day or hour limit, because Renovate does not read versions from `bun.lock`. Security alerts open pull requests at any time. The `github-actions` manager is off (Dependabot owns it), and `engines` and `packageManager` are never bumped.
 - **A test suite: 49 tests across four files**, where there were none on `main`.
   Covers message chunking (including inputs that could loop forever), env parsing,
   `stream-json` event folding, the allow-list, and session persistence.
